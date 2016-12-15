@@ -51,7 +51,15 @@ To clone and test the sample project
 Open sample project in Intellij
 
 ````
-Will add soon
+1. Open Intellij
+2. Select import project
+3. Pick the root folder of your cloned repository and Open
+4. Pick "Import project from external model" and select "SBT" and next
+
+Some magic stuff will happen and hopefully you will be able to import the project.
+
+You only need to do the import once. Now you can close and open you project directly from Intellij.
+
 ````
 
 ### Create new Project in Intellij
