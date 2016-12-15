@@ -1,6 +1,6 @@
 How to create your first sample Play sample app!!!
 
-### Pre requisite
+### Install the following tools
 * Intellij (drag to you Application folder)
 * Git
 * Java 8 (run `java -version` in terminal)
