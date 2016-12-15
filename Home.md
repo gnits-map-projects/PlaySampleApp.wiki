@@ -34,8 +34,24 @@ Optional
 
 ### Clone Sample project
 
+To clone and test the sample project
+
 ````
-git clone 
+1. Go to your home folder (or any other folder you like to keep you projects)
+2. git clone https://github.com/gnits-map-projects/PlaySampleApp.git
+3. cd PlaySampleApp.git
+4. ls (look around the files)
+5. "activator compile" (compiles the files) NOTE! This may take a little while to complete
+6. "activator test" (runs the unit tests)
+7. "activator run" (starts the server)
+8. open http://localhost:9000 in Safari NOTE! This may take a little while to complete
+
+````
+
+Open sample project in Intellij
+
+````
+Will add soon
 ````
 
 ### Create new Project in Intellij
