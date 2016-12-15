@@ -55,6 +55,8 @@ Open sample project in Intellij
 2. Select import project
 3. Pick the root folder of your cloned repository and Open
 4. Pick "Import project from external model" and select "SBT" and next
+5. Accept suggestions and continue
+(Make sure you select Java 1.8 as you SKD)
 
 Some magic stuff will happen and hopefully you will be able to import the project.
 
