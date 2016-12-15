@@ -19,7 +19,7 @@ Copy the downloaded activator folder to you home folder <YOUR HOME FOLDER>/activ
 PATH="/Users/<YOUR HOME FOLDER NAME>/activator-dist-1.X.Y/bin:${PATH}"
 export PATH
 
-5. Restart you terminal 
+5. Restart your terminal 
 6. type "echo $PATH" (you should see the path to activator)
 (This is my path: /Users/mattias/.nvm/versions/node/v5.12.0/bin:/Users/mattias/activator-dist-1.3.12/bin:/Library/Frameworks/Python.framework/Versions/2.7/bin:/usr/local/bin:/usr/local/sbin:/usr/bin:/bin:/usr/sbin:/sbin:/Users/mattias/Scripts)
 
