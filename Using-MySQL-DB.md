@@ -6,7 +6,7 @@ It assumes you already have a running projects use H2 DB.
 
 1. Download MySQL  https://dev.mysql.com/downloads/mysql/ (download the DMG file)
 2. Install the file and follow the instructions   
-**NOTE! YOU MUST WRITE DOWN THE RANDOM ROOT PASSWORD GENERATED AND SHOWN DURING THE INSTALLATION**
+**NOTE! Write down the random root password shown**
 3. Open System Preferences, there should be new option "MySQL" that lets you start and stop the DB
 4. Download Sequel Pro (drag to Application folder)
 5. Open the Sequel Pro and connect to the database
