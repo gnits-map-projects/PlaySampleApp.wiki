@@ -2,6 +2,14 @@ How to create your first sample Play sample app!!!
 
 ### Install the following tools
 * Intellij (drag to you Application folder)
+````
+You need to install the Scala plugin in Intellij
+1. Start Intellij
+2. Select "Configure" -> "Plugins"
+3. Select "Install JetBrain plugin"
+4. Search for and install "Scala" plugin
+5. One installed, restart Intellij
+````
 * Git
 * Java 8 (run `java -version` in terminal)
 * Postman (Chrome plugin or standalone app)    
