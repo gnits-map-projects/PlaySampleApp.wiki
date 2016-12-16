@@ -54,6 +54,7 @@ NOTE! You need to remove the H2 configuration.
 </persistence>
 ````
 This will create your schema from your Entity annotations the first time the Play server is started.
+
 10. Add MySQL JDBC drive as dependency to your project. Update `build.sbt`
 ````
 libraryDependencies ++= Seq(
