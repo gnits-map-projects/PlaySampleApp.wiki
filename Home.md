@@ -8,7 +8,7 @@ You need to install the Scala plugin in Intellij
 2. Select "Configure" -> "Plugins"
 3. Select "Install JetBrain plugin"
 4. Search for and install "Scala" plugin
-5. One installed, restart Intellij
+5. Once installed, restart Intellij
 ````
 * Git
 * Java 8 (run `java -version` in terminal)
@@ -24,7 +24,7 @@ Copy the downloaded activator folder to you home folder <YOUR HOME FOLDER>/activ
 3. type "vi .bash_profile" (you can use any other editor to create/update the file)
 4. Add the following 2 lines as the end
 
-PATH="/Users/<YOUR HOME FOLDER NAME>/activator-dist-1.X.Y/bin:${PATH}"
+PATH="/Users/YOUR HOME FOLDER NAME/activator-dist-1.X.Y/bin:${PATH}"
 export PATH
 
 4.5 Close vi
@@ -59,13 +59,15 @@ To clone and test the sample project
 
 Open sample project in Intellij
 
+**NOTE! Make sure you are using the the same folder in the terminal (to run activator commands) and in the editor! **
+
 ````
 1. Open Intellij
 2. Select import project
 3. Pick the root folder of your cloned repository and Open
-4. Pick "Import project from external model" and select "SBT" and next
+4. Pick "Import project from external model" and select "SBT" and next (if you do not see SBT option you need to install the Intellij Scala plugin).
 5. Accept suggestions and continue
-(Make sure you select Java 1.8 as you SKD)
+6. Make sure you select Java 1.8 as you SDK (if the dropdown is empty click the button and select the home folder of your Java installation)
 
 Some magic stuff will happen and hopefully you will be able to import the project.
 
@@ -76,7 +78,7 @@ You only need to do the import once. Now you can close and open you project dire
 ### Create new Project in Intellij
 
 * `Create New Project`
-* `Scala` -> `Activator` (will download available templates)
+* `Scala` -> `Activator` (will download available templates). If you do not see this option, please install Intellij Scala plugin.
 * Select `Play Java Seed` (feel free to explore other templates, great way to learn)
 * Chose location and name of project
 * Project SDK `1.8` (requires that you configured Intellij SDKs before)
@@ -106,16 +108,20 @@ Or keep if you want to look at examples
 
 ### Create Hello world controller
 * Create `HelloWorldController.java` in controllers package
-* Extend `Controllers`
+* Extend `Controller`
 * Create `helloWorld()` method. How do we get there?
 * Add route to "config/routes" file      
 `GET /helloWorld                     controllers.HelloWorldController.helloWorld()`
 * Make sure your application is running (`activator run`)
 * Open `http://localhost:9000/helloWord` in Safari or Postman
 
+***NOTE! Make sure you import the correct classes from the correct package. Do not import classes from the .api. package, these are Scala packages*
+
 ### Exploring and understanding Results
 * REST API should always return the correct HTTP response code
 * 200 OK `ok()`
+* 201 Created `created()`
+* 204 No content `noContent()`
 * 404 Not found `notFound()`
 * 400 Bad request `badRequest()`
 * 500 Internal server error
@@ -141,7 +147,7 @@ Notice the spelling error? Try in browser
 `GET /hello/:name       controllers.HelloWorldController.hello(name: String)`   
 
 Priority matching:    
-`GET /hello/mattias`    
+`GET /hello/mattias`         
 `GET /hello/:name`     
 What would happen is we changed order?
 
