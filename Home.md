@@ -261,14 +261,15 @@ TBD
 
 * What is missing?
 * What happens when we restarts?
-* We need a BD and a persistence framework to talk to the DB.
-* Add H2 (H2 offers both in memory DB and disk). Good to development and testing
+* We need a DB and a persistence framework to talk to the DB.
+* Add H2 (H2 offers both in memory DB and disk). Good for development and testing, should not use in production.
+* Update the following lines for code in "application.config" file
 ````
 db.default.driver=org.h2.Driver
 db.default.url="jdbc:h2:mem:play"	
 db.default.jndiName=DefaultDS
 ````
-* Restart play app
+* Restart Play app
 * Make a request and look at the logs
 * Add JPA dependencies    
 `libraryDependencies ++= Seq(   		javaJpa, 		 "org.hibernate" % "hibernate-entitymanager" % "5.1.0.Final")`
@@ -284,10 +285,11 @@ db.default.jndiName=DefaultDS
         </properties>
 </persistence-unit>
 ````
+* The "drop-and-create" instruction will tell JPA and delete all tables and create them each time the server is started. You can use only "create" or skip completely. It is however useful when creating the DB schema the first time.
 * add `jpa.default=defaultPersistenceUnit` to config file
 
 ### JPA
-* One of the most db frameworks in Java
+* One of the most common DB frameworks in Java
 * JPA uses Entities and EntityManager
 
 #### Entities
@@ -299,23 +301,24 @@ db.default.jndiName=DefaultDS
     * `@Basic`
 
 #### EntityManager
-* Inject `EntityManager` in `BookController.java`
+* Inject `EntityManager` in `BookController.java` and store as instance variable.
+* What is Dependency injection?
 * Query for all books in getAllBooks()
 ````
 TypedQuery<Book> query = jpaApi.em().createQuery("SELECT b FROM Book b");
 List<Book> books = query.getResultList();
 ```` 
 * Must annotate with `@Transactional`
-* Need to generate db schema (table, columns etc)
+* Need to generate DB schema (table, columns etc)
 * Auto create schema from annotations (we can also create the schema manually using SQL)     
 `<property name="javax.persistence.schema-generation.database.action" value="drop-and-create"/>`
-* Create Book `jspApi.persist(book);`
+* Update createBook() method to use the DB - `jspApi.persist(book);`
 * Must annotate with `@Transactional`
 * Test	
 * Migrate remaining methods
-    * `getBookById()`
-    * `updateBookWithId(Long id)`
-    * `deleteBookWithId(Long id)`
+    * `getBookById(Integer id)`
+    * `updateBookById(Integer id)`
+    * `deleteBookById(Integer id)`
 
 #### Unit tests with Entities
 TBD
