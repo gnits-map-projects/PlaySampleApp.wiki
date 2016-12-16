@@ -34,6 +34,7 @@ default.password="YOUR DB ROOT PASSWORD"
 
 NOTE! You need to remove the H2 configuration.
 ````
+
 2. Update your "persistence.xml" file    
 ````
 <persistence xmlns="http://xmlns.jcp.org/xml/ns/persistence"
