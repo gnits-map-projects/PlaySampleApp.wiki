@@ -2,7 +2,7 @@ This section will describe how to use MySQL from your Play app.
 
 It assumes you already have a running projects use H2 DB.
 
-
+## Install MySQL
 
 1. Download MySQL  https://dev.mysql.com/downloads/mysql/ (download the DMG file)
 2. Install the file and follow the instructions **NOTE! Write down the random root password shown**
@@ -22,9 +22,9 @@ Press connect
 
 You can continue creating the Book table and columns manually using Sequel Pro or we can let our PlayApp create the schema automatically when we start our server.
 
-It is time to update our Play app:
+## Configure MySQL in Play App
 
-8. Update settings in "application.config"    
+1. Update settings in "application.config"    
 ````
 # Default database configuration using MySQL database engine
 default.driver=com.mysql.jdbc.Driver
@@ -34,7 +34,7 @@ default.password="YOUR DB ROOT PASSWORD"
 
 NOTE! You need to remove the H2 configuration.
 ````
-9. Update your "persistence.xml" file    
+2. Update your "persistence.xml" file    
 ````
 <persistence xmlns="http://xmlns.jcp.org/xml/ns/persistence"
              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
