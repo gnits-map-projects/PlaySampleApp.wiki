@@ -23,7 +23,8 @@ Press connect
 You can continue creating the Book table and columns manually using Sequel Pro or we can let our PlayApp create the schema automatically when we start our server.
 
 It is time to update our Play app:
-8. Update settings in "application.config"
+
+8. Update settings in "application.config"    
 ````
 # Default database configuration using MySQL database engine
 default.driver=com.mysql.jdbc.Driver
@@ -33,7 +34,7 @@ default.password="YOUR DB ROOT PASSWORD"
 
 NOTE! You need to remove the H2 configuration.
 ````
-9. Update your "persistence.xml" file
+9. Update your "persistence.xml" file    
 ````
 <persistence xmlns="http://xmlns.jcp.org/xml/ns/persistence"
              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
