@@ -5,8 +5,7 @@ It assumes you already have a running projects use H2 DB.
 
 
 1. Download MySQL  https://dev.mysql.com/downloads/mysql/ (download the DMG file)
-2. Install the file and follow the instructions   
-**NOTE! Write down the random root password shown**
+2. Install the file and follow the instructions **NOTE! Write down the random root password shown**
 3. Open System Preferences, there should be new option "MySQL" that lets you start and stop the DB
 4. Download Sequel Pro (drag to Application folder)
 5. Open the Sequel Pro and connect to the database
@@ -21,9 +20,9 @@ Press connect
 6. You need to change the temporary password do something permanent (have not tried this in Sequel Pro). DO NOT FORGET IT 
 7. Create a database, e.g. "library"
 
-You can continue creating the Book table and columns manually using Sequel Pro or we can let our Play add create the schema automatically when we start our server.
+You can continue creating the Book table and columns manually using Sequel Pro or we can let our PlayApp create the schema automatically when we start our server.
 
-MySQL is installed, we create the library DB, time to update our Play app:
+It is time to update our Play app:
 8. Update settings in "application.config"
 ````
 # Default database configuration using MySQL database engine
