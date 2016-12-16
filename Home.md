@@ -271,21 +271,28 @@ db.default.jndiName=DefaultDS
 ````
 * Restart Play app
 * Make a request and look at the logs
-* Add JPA dependencies    
+* Add JPA dependencies to `build.sbt` file (this will download the necessary JPA dependencies)    
 `libraryDependencies ++= Seq(   		javaJpa, 		 "org.hibernate" % "hibernate-entitymanager" % "5.1.0.Final")`
 * Configure JPA persistence store
-* Add a persistence.xml in conf/META-INF (see web page)
+* Add a `persistence.xml` in conf/META-INF
 ````
-<persistence-unit name="defaultPersistenceUnit" transaction-type="RESOURCE_LOCAL">
+<persistence xmlns="http://xmlns.jcp.org/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/persistence http://xmlns.jcp.org/xml/ns/persistence/persistence_2_1.xsd"
+             version="2.1">
+
+    <persistence-unit name="defaultPersistenceUnit" transaction-type="RESOURCE_LOCAL">
         <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
         <non-jta-data-source>DefaultDS</non-jta-data-source>
         <properties>
             <property name="javax.persistence.schema-generation.database.action" value="drop-and-create"/>
             <property name="hibernate.dialect" value="org.hibernate.dialect.H2Dialect"/>
         </properties>
-</persistence-unit>
+    </persistence-unit>
+
+</persistence>
 ````
-* The "drop-and-create" instruction will tell JPA and delete all tables and create them each time the server is started. You can use only "create" or skip completely. It is however useful when creating the DB schema the first time.
+* The "drop-and-create" instruction will tell JPA to delete all tables and create them each time the server is started. You can use only "create" or skip completely. It is however useful when creating the DB schema the first time.
 * add `jpa.default=defaultPersistenceUnit` to config file
 
 ### JPA
@@ -302,6 +309,16 @@ db.default.jndiName=DefaultDS
 
 #### EntityManager
 * Inject `EntityManager` in `BookController.java` and store as instance variable.
+````
+...
+private JPAApi jpaApi;
+
+@Inject
+public BookController(JPAApi jpaApi) {
+   this.jpaApi = jpaApi;
+}
+...
+````
 * What is Dependency injection?
 * Query for all books in getAllBooks()
 ````
