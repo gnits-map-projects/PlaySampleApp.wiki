@@ -35,7 +35,7 @@ default.password="YOUR DB ROOT PASSWORD"
 NOTE! You need to remove the H2 configuration.
 ````
 
-2. Update your "persistence.xml" file    
+2. Update your `persistence.xml` file    
 ````
 <persistence xmlns="http://xmlns.jcp.org/xml/ns/persistence"
              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -54,4 +54,23 @@ NOTE! You need to remove the H2 configuration.
 </persistence>
 ````
 This will create your schema from your Entity annotations the first time the Play server is started.
-10.
+10. Add MySQL JDBC drive as dependency to your project. Update `build.sbt`
+````
+libraryDependencies ++= Seq(
+  javaJdbc,
+  cache,
+  javaWs,
+  javaJpa,
+  "org.hibernate" % "hibernate-entitymanager" % "5.1.0.Final",
+  "mysql" % "mysql-connector-java" % "5.1.36"
+)
+````
+11. Compile your app `activator compile`
+12. Start your app `activator run`
+13. Look in the logs for any errors
+14. Make any request to your app (to compile the app)
+15. Look in Sequel Pro and you `library` BD, you should see two new tables (Books an hibernate_sequence)
+16. Stop the server
+17. Update your `persistence.xml` file to NOT drop the tables as startup each time
+18. Start your server again
+19. Create some books and use Sequel Pro to inspect the data
