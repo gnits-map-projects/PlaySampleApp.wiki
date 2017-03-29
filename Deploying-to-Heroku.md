@@ -5,7 +5,7 @@ This Wiki will explain step-by-step how to deploy the cloud service Heroku.
 Play must be configure with a secret key that is used to sign sessions. If not configured the app will not start in production mode
 https://www.playframework.com/documentation/2.5.x/ApplicationSecret
 - In general this secret should be not put in the source code (anyone can see it)
-- Provided as an external environment variable or configuration when starting the backend (will not part of the source code)
+- Provide is as an external environment variable or configuration when starting the backend (will not part of the source code)
 
 We will put it in the source to make it easier for us
 
@@ -26,7 +26,7 @@ You will come to the dashboard
 
 ### Step-by-step instructions
 
-From the dashboard select Scala Get Started (works the same for Java)
+From the dashboard select "Scala Get Started" (works the same for Java)
 https://devcenter.heroku.com/articles/getting-started-with-scala#introduction
 
 1. Download and install Heroku CLI on your computer
@@ -80,17 +80,19 @@ You can modify your code to work with Postgress or install a MySQL DB as a plugi
 
 __Need to be filled out__
 
-### Store images
+### Storing images
+
 Your image folder will no longer work, you do not have a file system :) We need to find another solution
 
 - Store in the DB; works but expensive and not great
 - Use some other 3rd party service to host out image, e.g. Amazon S3
 
 #### Amazon S3
--Key value store
--Stores any values
--Have rest API and SDKs in most common programming languages
--Very cost effective 
+
+- Key value store
+- Stores any values
+- Have rest API and SDKs in most common programming languages
+- Very cost effective 
 $0.023 per GB
 $0.005 per 1,000 requests
 $0.090 per GB Up to 10 TB / month (OUT)
@@ -100,39 +102,38 @@ There is a free tier for the first year (5 GB of Amazon S3 standard storage, 20,
 
 1. Create an account on Amazon S3
 2. Add a credit card (you will not be billed if you keep to the free tier)
-3. "My Billing Dashboard" - Set a billing notification that sends email your service start costing money
-4. "My Security credentials" - Create new Access Keys. Copy the access key and secret key, store safely (never share)
-5. "Services" -> S3
+3. "My Billing Dashboard" - Set a billing notification that email you if your service start costing money
+4. "My Security credentials" - Create new Access Keys. Copy the access key and secret key, store safely**
+5. "Services" -> "S3"
 6. "Create Bucket"
 7. "Permissions" - change "Everyone" to read access
 
-__Never ever store your Access Key or Secret Key in Github. Some one will steel them and use them and charge your credit card__
+__** Never ever store your Access Key or Secret Key in Github. Some one will steel them and use them and charge your credit card__
 
 #### Update your backend
 
 Look at my commit on Github for details
 https://github.com/gnits-map-projects/PlaySampleApp/commit/a9411989ddc80112ad3a3a1015214f6843d3f1f2
 
-1. Add settings to the application.conf (the actual values will be set from environment variables when you build your project)
-2. Add Amazon SDK as dependency to project in build.sbt
-3. Create a new class S3ImageStore
+1. Add S3 settings to the `application.conf` (the actual values will be set from environment variables when you build your project. We should never store the Access Key and Secret Key in the source code)
+2. Add Amazon SDK as dependency to project in `build.sbt`
+3. Create a new class `S3ImageStore`
 4. Create you Amazon client in the constructor
-5. Implement method save(file), get(id), delete(id)
-6. Use the Amazon client to upload, get and delete the file (very easy)
-7. Modify your controller to use the new S3ImageStore instead
-8. Make sure everything compile activator clean compile
+5. Implement method `save(file)`, `get(id)`, `delete(id)`. Use the Amazon client to upload, get and delete the file
+7. Modify your `ImageControlle`r to use the new `S3ImageStore` instead
+8. Make sure everything compile `activator clean compile`
 
 #### Deploy Locally
 
 1. Must set the Access Key and Secret Key as environment variables
-2. Open Terminal and run export AWS_ACCESS_KEY=<YOUR KEY> export AWS_SECRET_KEY=<YOUR SECRET>
-3. Run your backend activator run
+2. Open Terminal and run   `export AWS_ACCESS_KEY=<YOUR KEY>` and `  export AWS_SECRET_KEY=<YOUR SECRET>`
+3. Start your backend `activator run`
 4. Test that it works from Postman
 5. You can also look at the content of you Bucket at Amazon S3 dashboard
 
 #### Deploy to Heroku
 
-1. You must set your Access Key and Secret Key as environment variables on Heroku  heroku config:set AWS_ACCESS_KEY=<YOUR KEY> AWS_SECRET_KEY=<YOUR SECRET>
-2. Deploy git push heroku master
-3. heroku logs --tail
+1. You must set your Access Key and Secret Key as environment variables on Heroku   `heroku config:set AWS_ACCESS_KEY=<YOUR KEY> AWS_SECRET_KEY=<YOUR SECRET>`
+2. Deploy `git push heroku master`
+3. `heroku logs --tail`
 4. And test again 
