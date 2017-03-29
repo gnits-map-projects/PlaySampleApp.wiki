@@ -48,7 +48,9 @@ https://devcenter.heroku.com/articles/getting-started-with-scala#introduction
 
 ### Run Heroku locally on your computer
 
-1. Create a `Procfile` in your root project folder `  web: target/universal/stage/bin/<<YOUR_APP_NAME>> -Dhttp.port=${PORT}` Replace <<YOUR_APP_NAME>> with your actual application name (found in `build.sbt` name parameter)
+1. Create a `Procfile` in your root project folder    
+`  web: target/universal/stage/bin/<<YOUR_APP_NAME>> -Dhttp.port=${PORT}`    
+ Replace <<YOUR_APP_NAME>> with your actual application name (found in `build.sbt` name parameter)    
 2. `activator compile stage` will package your code making it ready for running
 3. `heroku local` will start your application locally
 4. Use Postman to send a request to one of your REST apis `  http://localhost:5000/hello/mattias`
@@ -58,17 +60,17 @@ Good way to test before deploying. Same command as Heroku will run when after yo
 ### Deploying new changes
 
 1. Change the source code (add a log statement to your one of your controllers)
-2. Add and commit your changes `  git commit -am  "Added log statement"`
-3. Push your changes to Github `  git push origin master`
-4. Push your changes to Heroku `  git push heroku master`
+2. Add and commit your changes  `  git commit -am  "Added log statement"`
+3. Push your changes to Github  `  git push origin master`
+4. Push your changes to Heroku  `  git push heroku master`
 5. `heroku logs --tail` to check logs
 6. Use Postman to send a request to one of your REST apis
 7. Your should see the new log
 
 ### Configure data base
 
-All Heroku apps comes with a free Postgress database. 
-You can modify your code to work with Postgress or install a MySQL DB as a plugin (there is a free version)
+All Heroku apps comes with a free Postgres database. 
+You can modify your code to work with Postgres or install a MySQL DB as a plugin (there is a free version)
 
 1. Go to Heroku web page
 2. Select Elements -> Addons
@@ -83,19 +85,19 @@ __Need to be filled out__
 ### Storing images
 
 Your image folder will no longer work, you do not have a file system :) We need to find another solution
-
 - Store in the DB; works but expensive and not great
 - Use some other 3rd party service to host out image, e.g. Amazon S3
 
 #### Amazon S3
 
-- Key value store
-- Stores any values
-- Have rest API and SDKs in most common programming languages
+https://aws.amazon.com/s3/
+
+- Key value store. Stores any values
+- Have Rest API and SDKs in many programming languages
 - Very cost effective 
-$0.023 per GB
-$0.005 per 1,000 requests
-$0.090 per GB Up to 10 TB / month (OUT)
+$0.023 per GB    
+$0.005 per 1,000 requests    
+$0.090 per GB Up to 10 TB / month (OUT)    
 There is a free tier for the first year (5 GB of Amazon S3 standard storage, 20,000 Get Requests, 2,000 Put Requests, and 15GB of data transfer out each month for one year)
 
 #### Create Amazon S3 bucket
@@ -111,6 +113,10 @@ There is a free tier for the first year (5 GB of Amazon S3 standard storage, 20,
 __** Never ever store your Access Key or Secret Key in Github. Some one will steel them and use them and charge your credit card__
 
 #### Update your backend
+
+Tutorials:    
+https://devcenter.heroku.com/articles/using-amazon-s3-for-file-uploads-with-java-and-play-2    
+http://docs.aws.amazon.com/sdk-for-java/v1/developer-guide/examples-s3-objects.html
 
 Look at my commit on Github for details
 https://github.com/gnits-map-projects/PlaySampleApp/commit/a9411989ddc80112ad3a3a1015214f6843d3f1f2
