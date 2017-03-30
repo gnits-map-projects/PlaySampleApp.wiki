@@ -72,15 +72,46 @@ Good way to test before deploying. Same command as Heroku will run when after yo
 All Heroku apps comes with a free Postgres database. 
 You can modify your code to work with Postgres or install a MySQL DB as a plugin (there is a free version)
 
+All Heroku apps comes with a free Postgress database. 
+You can modify your code to work with Postgress or install a MySQL DB as a plugin (there is a free version)
+
 1. Go to Heroku web page
 2. Select Elements -> Addons
 3. Filter on Data Stores (left side)
 4. You will find "JawsDB MySQL", spend a few minutes reading
-5. Go the Terminal and the root of your app
-6. Install MySQL `  heroku addons:create jawsdb`
-7. 
+5. You must add a credit card to your Heroku account before your can use any addons (even if they are free)
+6. Go the Terminal and the root of your app
+7. Install MySQL `heroku addons:create jawsdb`
+8. `heroku addons:docs jawsdb` will open the documentation in a web page
+9. `heroku addons` shows all installed addons
+10. When the database addon was created it also created an environment variable (JAWSDB_URL) with the MySQL Connection String
+11. `heroku config:get JAWSDB_URL` (you will need to add this string to your Play application configuration)
+12. `heroku addons:open jawsdb` will open the dashboard (host, username, password etc)
+13. Open your SQL client - SequelPro or SQLWorkBench
+14. Connect to your database using the credentials in step 12
+15. You will already have a database with a strange name, select it
+16. Create you table and columns (same as before)
+17. Update your `application.config` file with the new credentials (`default.url`, `default.username`, `default.password`)
+18. The `default.url` is everything after the "@" sign in the connection string (look in the Sample App)
+19. Start your application locally `activator run`
+20. Make a request from Postman, look in the logs, make sure your app is connecting the new DB
+21. Make a request that creates an entity in the DB
+22. Open you SQL client and reload the DB, your should see a new entry
 
-__Need to be filled out__
+NEVER store your password in the source code. Someone will find it and hack your application. Instead set the password (maybe also the username and host) as and environment variables.
+
+1. Open `build.sbt`
+2. Add this magic line `PlayKeys.externalizeResources := false`
+3. Open your `application.config`
+4. Change the clear text password to an environment variable name, e.g. `default.password=${?SQL_DB_PASSWORD}`
+5. Export the same environment variable in your Terminal `  export SQL_DB_PASSWORD=<YOUR PASSWORD>`
+6. Stop and start your server, make sure it still works
+7. Before you can deploy your changes to Heroku your need to create the same environment variable on Heroku `  heroku config:set SQL_DB_PASSWORD=<YOUR PASSWORD>`
+8. `heroku config` will show all your config variables
+9. Commit your changes
+10. Push to your origin master
+11. Push to heroku to deploy - `git push heroku master`
+12. Use Postmaster to test
 
 ### Storing images
 
